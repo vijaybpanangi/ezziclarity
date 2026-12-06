@@ -61,7 +61,7 @@ French strings from the same change, for a French reader's check: the CTA eyebro
 
 22. Footer brand column (all AR pages): "هل تحتاج إلى مساعدة يومية قريبة منك؟ Help Nearby دليل مجاني بلغة بسيطة لكل أنحاء كندا (بالإنجليزية والفرنسية)." (Need everyday help near you? Help Nearby is a free, plain-language guide for anywhere in Canada (in English and French).) The site name stays in Latin script because the site exists only in English and French.
 
-French from the same change: "Besoin d'aide au quotidien près de chez vous? Aide à proximité est un guide gratuit, en langage clair, pour tout le Canada."
+French from the same change: "Besoin d'aide au quotidien près de chez vous ? Aide à proximité est un guide gratuit, en langage clair, pour tout le Canada."
 
 ## After review
 Vijay will return with any corrections; apply them to the AR pages and re-run the em-dash / structure checks before merge.
