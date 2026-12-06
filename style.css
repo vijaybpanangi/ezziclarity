@@ -1507,6 +1507,11 @@ main { padding-bottom: 0; }
 
 .footer-name { font-weight: 700; font-size: 0.9rem; color: #fff; }
 .footer-desc { font-size: 0.8rem; color: rgba(255,255,255,0.42); line-height: 1.65; margin: 0; }
+/* Link to Help Nearby, a free guide to everyday help near you (v3.9.7). */
+.footer-help { margin-top: 0.75rem; }
+.footer-help a { color: rgba(255,255,255,0.72); text-decoration: underline; text-underline-offset: 2px; transition: color 0.15s; }
+.footer-help a:hover { color: #fff; }
+.footer-help a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 2px; }
 
 .footer-col h4 {
   color: #fff;

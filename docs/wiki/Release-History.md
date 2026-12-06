@@ -3,7 +3,7 @@
 # Release History
 
 > [!NOTE]
-> **At a glance.** 28 releases from **v1.0.0** (2026-05-28, the trilingual static site goes live) to **v3.9.6** (2026-11-09, the last review fixes). Major versions mark identity shifts: v2 is the two pillar restructure, v3 the Soft Modern redesign. Every release is a semver tag on its merge commit with a timestamped entry in [`CHANGELOG.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/CHANGELOG.md), which has the full notes.
+> **At a glance.** 29 releases from **v1.0.0** (2026-05-28, the trilingual static site goes live) to **v3.9.7** (2026-12-06, a footer link to Help Nearby). Major versions mark identity shifts: v2 is the two pillar restructure, v3 the Soft Modern redesign. Every release is a semver tag on its merge commit with a timestamped entry in [`CHANGELOG.md`](https://github.com/vijaybpanangi/ezziclarity/blob/main/CHANGELOG.md), which has the full notes.
 
 ```mermaid
 flowchart LR
@@ -24,6 +24,7 @@ Times are UTC, from the merge commit. PR links point at `vijaybpanangi/ezziclari
 
 | Version | When | Change | Summary |
 |---|---|---|---|
+| `v3.9.7` | 2026-12-06 04:26 | [PR 33](https://github.com/vijaybpanangi/ezziclarity/pull/33) | Footer link to Help Nearby on every language page |
 | `v3.9.6` | 2026-11-09 20:49 | [PR 29](https://github.com/vijaybpanangi/ezziclarity/pull/29) | Review fixes: absolute og:image, CAD prices, sitemap dates, grid and header symmetry, hero overflow |
 | `v3.9.5` | 2026-11-09 20:34 | [PR 28](https://github.com/vijaybpanangi/ezziclarity/pull/28) | Books copy brought up to date in three languages; Amazon Associates disclosure |
 | `v3.9.4` | 2026-11-09 20:28 | [PR 26](https://github.com/vijaybpanangi/ezziclarity/pull/26) | 404 page styled on every path, gateway heading centred, doc fixes |

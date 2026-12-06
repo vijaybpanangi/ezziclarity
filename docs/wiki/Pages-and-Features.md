@@ -94,6 +94,7 @@ A plain card with "Page not found", a link to the English site and a link back t
 | Language switcher | `.lang-switch` links straight to the same page in the other languages (hard coded per page) |
 | Scroll reveals | An `IntersectionObserver` adds `.is-visible` as sections enter view. Without JavaScript, or with reduced motion, everything is simply visible |
 | Disclaimer | In the hero or footer of every page, in every language |
+| Help Nearby link | A line in the footer brand column pointing to Help Nearby, a free guide to everyday help near you anywhere in Canada: `helpnearby.ca` on English and Arabic pages, `aideaproximite.ca` (Aide à proximité) on French pages |
 | Structured data | A JSON-LD `@graph` on every page; see [SEO](SEO) |
 | Accessibility scaffolding | Skip link, `aria-label`, `aria-expanded`, `aria-current`, empty `alt` on decorative images |
 
@@ -109,7 +110,7 @@ Below 1060px wide the header collapses to the logo and a menu button; on a phone
 - [Design System](Design-System): the components named above
 - [Editing Workflow](Editing-Workflow): how to change any of these pages
 
-**Last checked:** 2026-11-09. Screenshots taken from the live site in headless Chromium the same day.
+**Last checked:** 2026-12-06 (Help Nearby footer link); screenshots 2026-11-09. Screenshots taken from the live site in headless Chromium the same day.
 
 <details>
 <summary>Sources</summary>
