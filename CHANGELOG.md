@@ -4,6 +4,10 @@ Notable changes to the website, deployment configuration, and project documentat
 
 Every release is versioned with a semver git tag (`MAJOR.MINOR.PATCH`) on its merge commit — **major** = redesign or identity/structural shift, **minor** = new feature or notable enhancement, **patch** = fix, content, or docs. Each entry is stamped with its release time (UTC, from the merge commit) and listed newest-first. See [GitHub Releases](https://github.com/vijaybpanangi/ezziclarity/releases) and `git tag` for the full list.
 
+## Unreleased
+
+- **Release tags are automatic.** New `.github/workflows/release-tag.yml`: on a merge to `main` that changes `CHANGELOG.md` or `docs/release-tags.tsv`, it tags the newest `## vX.Y.Z` heading and publishes a GitHub release from that section, and creates any missing tag listed in `docs/release-tags.tsv` at its own merge commit. The file backfills v3.9.3 to v3.9.7, which were never tagged. Runbooks updated.
+
 ## v3.9.7, Footer link to Help Nearby (2026-12-06 04:26 UTC)
 
 - **Footer link** on all 18 language pages, under the disclaimer in the brand column: "Need everyday help near you? Help Nearby is a free, plain-language guide for anywhere in Canada." English and Arabic pages link to `https://helpnearby.ca/`; French pages link to `https://aideaproximite.ca/` (Aide à proximité). On Arabic pages the name keeps `lang="en" dir="ltr"`, and the line notes the site is in English and French.

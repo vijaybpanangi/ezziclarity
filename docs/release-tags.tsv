@@ -1,0 +1,8 @@
+# Release tags the release-tag workflow makes sure exist: tag, then the full merge commit SHA, separated by a tab.
+# Add a row when a release's tag was missed; the workflow creates the tag and its GitHub release on the next merge
+# that touches this file or CHANGELOG.md, or from "Run workflow" on the Actions tab.
+v3.9.3	ce0e4a542cad2b78d663010d522c6d3280cb0262
+v3.9.4	9f6e6e54fae22297060b7d6a9ce5f8b5983f97d9
+v3.9.5	70f89846f2b484327123ebf887416b0a1df3b705
+v3.9.6	f19a5fff7ce9aeb42a74e25c72d735c34ba7c6fc
+v3.9.7	06b881ccda1f793aa73d283d0fdbd9c1a97f5fb0

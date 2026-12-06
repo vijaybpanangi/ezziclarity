@@ -1,0 +1,61 @@
+name: release-tag
+# Tags each release automatically, with an annotated tag and a GitHub release whose notes are that version's
+# CHANGELOG.md section. Two sources:
+#   1. Rows in docs/release-tags.tsv (tag, merge SHA): any listed tag that does not exist yet is created at its commit.
+#   2. The first "## vX.Y.Z" heading in CHANGELOG.md: tagged on the commit being pushed, unless that tag exists.
+# Runs on a push to main that changes either file, or by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'CHANGELOG.md'
+      - 'docs/release-tags.tsv'
+  workflow_dispatch:
+concurrency:
+  group: release-tag
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Identify as the Actions bot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Create the tags and releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release() { # version, commit
+            local version="$1" commit="$2" heading title
+            if git rev-parse -q --verify "refs/tags/${version}" >/dev/null; then
+              echo "${version} already exists."; return 0
+            fi
+            if ! git cat-file -e "${commit}^{commit}" 2>/dev/null; then
+              echo "::warning::${version}: commit ${commit} is not in this repository; skipped."; return 0
+            fi
+            heading=$(grep -m1 -E "^## ${version//./\\.}[,: ]" CHANGELOG.md || true)
+            title=${heading#\#\# }
+            [ -n "$title" ] || title="${version}"
+            awk -v h="$heading" 'f && /^## / { exit } f { print } $0 == h && !f { f = 1 }' CHANGELOG.md > notes.md
+            [ -s notes.md ] || echo "See CHANGELOG.md for ${version}." > notes.md
+            git tag -a "${version}" -m "${title}" "${commit}"
+            git push --quiet origin "refs/tags/${version}"
+            gh release create "${version}" --title "${title}" --notes-file notes.md --verify-tag --latest=false
+            echo "Created ${version} at ${commit::7}."
+          }
+          while IFS=$'\t' read -r tag commit; do
+            case "$tag" in ''|'#'*) continue ;; esac
+            release "$tag" "$commit"
+          done < docs/release-tags.tsv
+          top=$(grep -m1 -oE '^## v[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | sed 's/^## //' || true)
+          if [ -n "$top" ]; then release "$top" "${GITHUB_SHA}"; fi
+          # Mark the newest version as the latest release.
+          newest=$(git tag -l 'v*' --sort=-v:refname | head -1)
+          gh release edit "$newest" --latest >/dev/null 2>&1 || true

@@ -83,7 +83,7 @@ Every merge that changes the site is a release:
 
 - **Version:** major for a redesign or identity change, minor for a new feature, patch for a fix, copy or docs.
 - **CHANGELOG:** add `## vX.Y.Z, Title (YYYY-MM-DD HH:MM UTC)` at the top, with the time of the merge commit. (Existing headings use a dash separator; new ones can use a comma.)
-- **Tag:** `git tag -a vX.Y.Z -m "..." && git push origin vX.Y.Z` on the merge commit.
+- **Tag:** automatic. The `release-tag` workflow tags the merge commit and publishes the GitHub release; a missed tag goes in `docs/release-tags.tsv` (tag, merge SHA).
 - **README:** add a row to the release history table.
 
 ## Common mistakes
