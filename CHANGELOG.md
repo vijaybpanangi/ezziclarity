@@ -6,6 +6,7 @@ Every release is versioned with a semver git tag (`MAJOR.MINOR.PATCH`) on its me
 
 ## Unreleased
 
+- **French footer line:** "près de chez vous ?" now has the space before the question mark that the French pages use everywhere else (a non-breaking space, so the mark never wraps alone).
 - **Release tags are automatic.** New `.github/workflows/release-tag.yml`: on a merge to `main` that changes `CHANGELOG.md` or `docs/release-tags.tsv`, it tags the newest `## vX.Y.Z` heading and publishes a GitHub release from that section, and creates any missing tag listed in `docs/release-tags.tsv` at its own merge commit. The file backfills v3.9.3 to v3.9.7, which were never tagged. Runbooks updated.
 
 ## v3.9.7, Footer link to Help Nearby (2026-12-06 04:26 UTC)
