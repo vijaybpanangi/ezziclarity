@@ -39,7 +39,7 @@ Note that the local server does not apply `_redirects` and serves its own 404, s
 3. Open the changed pages on `https://ezziclarity.ca` in all three languages.
 4. Pick the version (major, minor or patch) and note the merge commit's UTC time.
 5. Add the `CHANGELOG.md` entry and a README release table row (in the same PR, or a docs follow up).
-6. `git tag -a vX.Y.Z <merge sha> -m "Title"` then `git push origin vX.Y.Z`.
+6. Tagging is automatic: on the merge that adds the entry, the `release-tag` workflow tags the newest `## vX.Y.Z` heading and publishes a GitHub release from that section. If an entry lands in a docs follow up instead, add a row (tag, merge SHA) to `docs/release-tags.tsv` so the tag goes on the release's own merge commit.
 
 ## Roll back
 
